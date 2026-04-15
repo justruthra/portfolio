@@ -42,15 +42,18 @@ export const Hero = () => {
           className="flex flex-col items-start"
         >
           <h1 className="font-black mb-4 flex flex-col tracking-tighter leading-[0.9]">
-            <span className="text-5xl md:text-7xl lg:text-8xl text-white">RUTHRA M</span>
-            <span className="text-3xl md:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-accent-purple whitespace-nowrap">
+            <span className="text-5xl md:text-7xl lg:text-8xl text-white whitespace-nowrap">RUTHRA M</span>
+            <span className="text-4xl md:text-6xl lg:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-accent-purple whitespace-nowrap">
               AI DEVELOPER
             </span>
           </h1>
-          <p className="text-gray-400 max-w-xl text-md md:text-lg font-light mb-10 leading-relaxed">
-            Specialized in architecting high-performance <span className="text-white">Generative AI</span>,
-            <span className="text-white"> LLM Integrations</span>, and
-            <span className="text-white"> Agentic Systems</span> bridging the gap between deep neural networks and modern scalable tech.
+          <p className="text-gray-400 max-w-2xl text-md md:text-lg font-light mb-10 leading-relaxed">
+            I specialize in architecting high-performance <span className="text-white">Generative AI</span>, 
+            <span className="text-white"> LLM Integrations</span>, and <span className="text-white">Agentic Systems</span>. 
+            My expertise includes building scalable <span className="text-white">RAG (Retrieval-Augmented Generation)</span> pipelines, 
+            orchestrating <span className="text-white">Multi-Agent Frameworks</span> like AutoGen and LangGraph, 
+            and developing full-stack applications with the <span className="text-white">MERN Stack</span> and <span className="text-white">TypeScript</span>. 
+            I bridge the gap between deep neural networks and modern, industrial-grade tech.
           </p>
 
           <motion.div
