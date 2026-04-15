@@ -1,45 +1,12 @@
-import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, PerspectiveCamera, Float } from '@react-three/drei'
+import { Canvas } from '@react-three/fiber'
+import { PerspectiveCamera } from '@react-three/drei'
 import { motion } from 'framer-motion'
 import { NeuralCore } from '../3D/NeuralCore'
 import { MousePointer2, ChevronDown } from 'lucide-react'
-import { useEffect, useState, useRef } from 'react'
-import * as THREE from 'three'
+import { useEffect, useState } from 'react'
 import { MagneticButton } from './MagneticButton'
 
-const AIFrame = () => {
-  const meshRef = useRef<THREE.Mesh>(null!)
 
-  useFrame((state) => {
-    const time = state.clock.getElapsedTime()
-    if (meshRef.current) {
-      meshRef.current.position.y = Math.sin(time) * 0.1
-      meshRef.current.rotation.y = Math.sin(time * 0.5) * 0.1
-    }
-  })
-
-  return (
-    <group>
-      <Float speed={2} rotationIntensity={0.2} floatIntensity={0.5}>
-        <mesh ref={meshRef}>
-          <boxGeometry args={[3, 4, 0.1]} />
-          <meshStandardMaterial
-            color="#111"
-            metalness={0.8}
-            roughness={0.2}
-            emissive="#00f3ff"
-            emissiveIntensity={0.2}
-          />
-          {/* A glowing edge outline */}
-          <lineSegments>
-            <edgesGeometry args={[new THREE.BoxGeometry(3, 4, 0.1)]} />
-            <lineBasicMaterial color="#00f3ff" />
-          </lineSegments>
-        </mesh>
-      </Float>
-    </group>
-  )
-}
 
 export const Hero = () => {
   const [scrollProgress, setScrollProgress] = useState(0)
@@ -74,9 +41,9 @@ export const Hero = () => {
           transition={{ duration: 1, ease: 'easeOut' }}
           className="flex flex-col items-start"
         >
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-4 flex flex-col tracking-tight leading-[1]">
-            <span className="text-white">RUTHRA M</span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-accent-purple">
+          <h1 className="font-black mb-4 flex flex-col tracking-tighter leading-[0.9]">
+            <span className="text-5xl md:text-7xl lg:text-8xl text-white">RUTHRA M</span>
+            <span className="text-3xl md:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-accent-purple whitespace-nowrap">
               AI DEVELOPER
             </span>
           </h1>
@@ -114,19 +81,19 @@ export const Hero = () => {
           {/* Extremely Minimalist Image Frame without grayscale */}
           <div className="z-20 p-2 bg-dark border border-accent-cyan/20 w-[260px] h-[340px] md:w-[320px] md:h-[420px] rotate-2 hover:rotate-0 transition-transform duration-500 shadow-[0_0_40px_rgba(0,243,255,0.15)] rounded-md">
             <div className="w-full h-full bg-[#111] overflow-hidden flex items-center justify-center relative rounded-md">
-               <img 
-                 src="/profile.jpg" 
-                 alt="Ruthra M" 
-                 className="w-full h-full object-cover transition-all duration-700 hover:scale-105 relative z-20" 
-                 onLoad={(e) => { (e.currentTarget.nextSibling as HTMLElement).style.display = 'none'; }}
-                 onError={(e) => { e.currentTarget.style.display = 'none'; }} 
-               />
-               <span className="absolute inset-x-0 text-center text-accent-cyan/50 text-[10px] uppercase font-inter tracking-[0.2em] px-4 pointer-events-none">
-                 [IMAGE_ERROR_OR_LOADING]
-               </span>
+              <img
+                src="/profile.jpg"
+                alt="Ruthra M"
+                className="w-full h-full object-cover transition-all duration-700 hover:scale-105 relative z-20"
+                onLoad={(e) => { (e.currentTarget.nextSibling as HTMLElement).style.display = 'none'; }}
+                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+              />
+              <span className="absolute inset-x-0 text-center text-accent-cyan/50 text-[10px] uppercase font-inter tracking-[0.2em] px-4 pointer-events-none">
+                [IMAGE_ERROR_OR_LOADING]
+              </span>
             </div>
-             <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-accent-purple/20 blur-[80px] rounded-full pointer-events-none -z-10"></div>
-             <div className="absolute -top-10 -left-10 w-32 h-32 bg-accent-cyan/20 blur-[80px] rounded-full pointer-events-none -z-10"></div>
+            <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-accent-purple/20 blur-[80px] rounded-full pointer-events-none -z-10"></div>
+            <div className="absolute -top-10 -left-10 w-32 h-32 bg-accent-cyan/20 blur-[80px] rounded-full pointer-events-none -z-10"></div>
           </div>
         </motion.div>
       </div>

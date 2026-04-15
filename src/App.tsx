@@ -1,5 +1,6 @@
 import { SmoothScroll } from './components/Layout/SmoothScroll'
 import { Hero } from './components/UI/Hero'
+import About from './components/UI/About'
 import { Experience } from './components/UI/Experience'
 import { Projects } from './components/UI/Projects'
 import { TechStack } from './components/UI/TechStack'
@@ -16,8 +17,10 @@ function App() {
     <SmoothScroll>
       <CustomCursor />
       <Navbar />
-      <main className="bg-dark min-h-screen">
+      <main className="bg-dark min-h-screen relative">
+        <div className="vignette"></div>
         <Hero />
+        <About />
         <TechStack />
         <Experience />
         <Projects />

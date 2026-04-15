@@ -13,7 +13,7 @@ const projects = [
     title: "MERN Sports Management",
     desc: "A comprehensive platform for sports event coordination, built with the full MERN stack, TypeScript, and Ant Design.",
     tech: ["React", "Node.js", "MongoDB", "TypeScript"],
-    image: "https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1605&auto=format&fit=crop",
     link: "https://github.com/justruthra"
   },
   {

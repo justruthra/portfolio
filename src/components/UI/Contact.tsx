@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-
 export const Contact = () => {
   return (
     <section id="contact" className="py-32 px-4 md:px-20 bg-[#050505] border-t border-[#111]">
